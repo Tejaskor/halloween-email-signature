@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const dir = process.cwd();
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const p = await b.newPage();
+await p.goto(`file://${dir}/stage.html`);
+const bad = await p.evaluate(() => check());
+const byBat = {};
+for (const [k, s, pt] of bad) (byBat[k] ||= []).push(`${s}:${pt}`);
+for (const k in byBat) console.log('bat', k, byBat[k].length, byBat[k].filter((_, i) => i % 15 == 0).join(' '));
+console.log('violations', bad.length);
+await b.close();

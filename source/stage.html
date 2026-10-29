@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff}
+  svg{display:block}
+  /* 8s master loop: every CSS animation divides evenly into 8s */
+  .comet   { transform-origin:120px 125px; animation: spin 4s linear infinite; }
+  .wing    { transform-box:fill-box; transform-origin:50% 100%; animation: flap .4s ease-in-out infinite; }
+  .pumpkin { animation: bob 2s ease-in-out infinite; }
+  .flame   { animation: flicker 1s steps(4) infinite; }
+  .spider  { animation: dangle 4s ease-in-out infinite; }
+  .thread  { transform-box:view-box; transform-origin:0 0; animation: thread 4s ease-in-out infinite; }
+  .star    { animation: twinkle 2s ease-in-out infinite; }
+  .s2{animation-delay:-.7s} .s3{animation-delay:-1.3s}
+  @keyframes spin   { to { transform: rotate(360deg) } }
+  @keyframes flap   { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(.35)} }
+  @keyframes bob    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+  @keyframes flicker{ 0%{opacity:.95} 25%{opacity:.6} 50%{opacity:1} 75%{opacity:.7} 100%{opacity:.95} }
+  @keyframes dangle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(14px)} }
+  @keyframes thread { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.47)} }
+  @keyframes twinkle{ 0%,100%{opacity:.15} 50%{opacity:.9} }
+</style></head>
+<body>
+<!--
+  Stage = whole signature (700x250). The live-text block sits at x240-650, y30-220 and is
+  never sliced into images; bats are kept out of it (see FORBID below).
+  Tiles: L 0,0,240,250 | T 240,0,700,30 | R 650,30,700,220 | B 240,220,700,250
+-->
+<svg id="art" width="700" height="250" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.3" fill="#e6e8f3"/>
+    </pattern>
+    <clipPath id="c"><circle cx="100" cy="100" r="64"/></clipPath>
+    <radialGradient id="pk" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ffb05c"/><stop offset="1" stop-color="#e2620f"/>
+    </radialGradient>
+    <g id="batshape">
+      <path class="wing" d="M0 0 C-3 -5 -8 -6 -12 -3 C-10 -2 -9 0 -9 2 C-7 0 -5 0 -4 2 C-3 0 -1 0 0 1 Z" fill="#2e3442"/>
+      <path class="wing" d="M0 0 C3 -5 8 -6 12 -3 C10 -2 9 0 9 2 C7 0 5 0 4 2 C3 0 1 0 0 1 Z" fill="#2e3442"/>
+      <ellipse cx="0" cy="0.5" rx="2.2" ry="3" fill="#2e3442"/>
+      <path d="M-1.8 -2 L-1.2 -4.2 L-0.4 -2.4 Z M1.8 -2 L1.2 -4.2 L0.4 -2.4 Z" fill="#2e3442"/>
+    </g>
+  </defs>
+
+  <rect width="700" height="250" fill="#fff"/>
+  <rect width="700" height="250" fill="url(#dots)"/>
+
+  <!-- stars scattered through the free zones -->
+  <path class="star" d="M30 40 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#b3c145"/>
+  <path class="star s3" d="M18 116 l.9 2 2 .9 -2 .9 -.9 2 -.9 -2 -2 -.9 2 -.9z" fill="#4077c3"/>
+  <path class="star s2" d="M370 10 l.9 2 2 .9 -2 .9 -.9 2 -.9 -2 -2 -.9 2 -.9z" fill="#b3c145"/>
+  <path class="star" d="M540 236 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z" fill="#4077c3"/>
+  <path class="star s3" d="M676 96 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z" fill="#b3c145"/>
+
+  <!-- portrait block (designed in a 200px box, centred in the 240x250 left tile) -->
+  <g transform="translate(20 25)">
+    <circle cx="26" cy="172" r="26" fill="#e1e7b7"/>
+    <circle cx="100" cy="100" r="88" fill="#fff" stroke="#b3c145" stroke-width="2"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#b3c145" stroke-width="6"/>
+    <circle cx="100" cy="100" r="64" fill="#fff"/>
+    <image href="photo.png" x="36" y="36" width="128" height="128" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g class="comet">
+    <circle cx="120" cy="125" r="70" fill="none" stroke="#4077c3" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="44 396" transform="rotate(-90 120 125)"/>
+  </g>
+
+  <!-- dangling spider -->
+  <line class="thread" x1="200" y1="0" x2="200" y2="30" stroke="#8a8f9e" stroke-width=".8"/>
+  <g class="spider">
+    <g transform="translate(200 34)" stroke="#2e3442" stroke-width="1.1" fill="none" stroke-linecap="round">
+      <path d="M-2 -1 L-7 -5 L-9 -1 M-2 0 L-8 -1 L-10 3 M-2 1 L-7 3 L-8 7 M2 -1 L7 -5 L9 -1 M2 0 L8 -1 L10 3 M2 1 L7 3 L8 7"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="4.2" fill="#2e3442" stroke="none"/>
+      <circle cx="-1.2" cy="-1" r=".8" fill="#b3c145" stroke="none"/>
+      <circle cx="1.2" cy="-1" r=".8" fill="#b3c145" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- jack-o'-lantern on the green blob -->
+  <g class="pumpkin">
+    <g transform="translate(50 195)">
+      <path d="M0 -15 q1 -5 4 -6" stroke="#4a7a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M3 -16 q6 -4 9 0 q-5 1 -9 0z" fill="#7fae3a"/>
+      <ellipse cx="-7" cy="0" rx="10" ry="14" fill="url(#pk)"/>
+      <ellipse cx="7"  cy="0" rx="10" ry="14" fill="url(#pk)"/>
+      <ellipse cx="0"  cy="0" rx="10" ry="15" fill="url(#pk)" stroke="#d2570a" stroke-width=".6"/>
+      <g class="flame" fill="#ffd84a" stroke="#6b2700" stroke-width=".9" stroke-linejoin="round">
+        <path d="M-9 -4 l4 -4 2 5z M9 -4 l-4 -4 -2 5z"/>
+        <path d="M-10 4 q10 9 20 0 l-3 1 -2 -2 -2 3 -3 -3 -3 3 -2 -3 -2 2z"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="bats"></g>
+</svg>
+<script>
+  // Bats wander along closed Catmull-Rom loops through the free margins only.
+  const LOOP = 8000;
+  const PATHS = [
+    [[20,40],[90,12],[250,14],[400,8],[560,18],[644,8],[682,46],[668,130],[686,200],[640,238],
+     [470,230],[330,242],[222,232],[214,170],[220,90],[196,16],[120,8],[44,16]],
+    [[18,205],[70,238],[200,242],[350,232],[500,242],[600,234],[470,238],[300,240],[218,226],
+     [218,150],[222,70],[226,14],[330,8],[470,20],[380,12],[230,8],[110,14],[20,70],[10,140]],
+    [[214,36],[150,10],[60,22],[16,90],[24,168],[86,240],[170,240],[222,206],[212,120]],
+  ];
+  // the speed varies along each loop (uneven segment timing) so the flight looks erratic
+  const WEIGHTS = PATHS.map((p, k) => p.map((_, i) => 0.7 + 0.6 * Math.abs(Math.sin(i * 2.3 + k * 1.7))));
+  const OFFSET = [0, 0.37, 0.71];
+
+  function cr(p0, p1, p2, p3, u) {
+    const u2 = u * u, u3 = u2 * u;
+    return [0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * u + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * u2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * u3));
+  }
+  function pos(k, f) {
+    const P = PATHS[k], W = WEIGHTS[k], n = P.length, tot = W.reduce((a, b) => a + b, 0);
+    let x = (((f + OFFSET[k]) % 1) + 1) % 1 * tot, i = 0;
+    while (x > W[i]) { x -= W[i]; i++; }
+    const u = x / W[i];
+    return cr(P[(i - 1 + n) % n], P[i], P[(i + 1) % n], P[(i + 2) % n], u);
+  }
+  // bat centre must stay out of the text block (+ bat half-size) and off the face
+  window.forbidden = ([x, y]) => (x > 227 && x < 663 && y > 23 && y < 227) || Math.hypot(x - 120, y - 125) < 78;
+  window.check = () => {
+    const bad = [];
+    PATHS.forEach((_, k) => { for (let s = 0; s < 2000; s++) { const p = pos(k, s / 2000); if (forbidden(p)) bad.push([k, s, p.map(Math.round)]); } });
+    return bad;
+  };
+
+  const ns = 'http://www.w3.org/2000/svg', g = document.getElementById('bats');
+  const bats = PATHS.map(() => {
+    const u = document.createElementNS(ns, 'use');
+    u.setAttribute('href', '#batshape');
+    g.appendChild(u);
+    return u;
+  });
+  window.setT = (t) => {
+    const f = t / LOOP;
+    bats.forEach((b, k) => {
+      const [x, y] = pos(k, f), [x2] = pos(k, f + 0.004);
+      const tilt = Math.max(-25, Math.min(25, (x2 - x) * 4));
+      b.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(1)}) scale(1.1)`);
+    });
+  };
+  setT(0);
+</script>
+</body></html>
